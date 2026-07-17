@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "405210107136",
+    "project_id": "polybook2601",
+    "storage_bucket": "polybook2601.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:405210107136:android:bc83e051ff59a8d08a37e5",
+        "android_client_info": {
+          "package_name": "com.polybook.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAkHVOO97zaLln88tE54JOccN6m5DmF6Rs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:405210107136:android:84a811dd24d4117a8a37e5",
+        "android_client_info": {
+          "package_name": "com.polybook.app.polybook"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAkHVOO97zaLln88tE54JOccN6m5DmF6Rs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

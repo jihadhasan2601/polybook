@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -8,8 +10,57 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+  TextEditingController();
   bool obscurePassword = true;
   bool obscureConfirmPassword = true;
+
+  Future<void> registerUser() async {
+    if (passwordController.text.trim() !=
+        confirmPasswordController.text.trim()) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Passwords do not match"),
+        ),
+      );
+      return;
+    }
+
+    try {
+      UserCredential userCredential =
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: emailController.text.trim(),
+        password: passwordController.text.trim(),
+      );
+
+      await FirebaseFirestore.instance
+          .collection("users")
+          .doc(userCredential.user!.uid)
+          .set({
+        "uid": userCredential.user!.uid,
+        "name": nameController.text.trim(),
+        "email": emailController.text.trim(),
+        "createdAt": FieldValue.serverTimestamp(),
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Account Created Successfully"),
+        ),
+      );
+
+      Navigator.pop(context);
+    } on FirebaseAuthException catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(e.message ?? "Registration Failed"),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,12 +104,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
               // Full Name
               TextField(
+                controller: nameController,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   hintText: "Full Name",
                   hintStyle: const TextStyle(color: Colors.white54),
-                  prefixIcon: const Icon(Icons.person_outline,
-                      color: Colors.white),
+                  prefixIcon: const Icon(
+                      Icons.person_outline, color: Colors.white),
                   filled: true,
                   fillColor: const Color(0xff161616),
                   border: OutlineInputBorder(
@@ -72,12 +124,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
               // Email
               TextField(
+                controller: emailController,
+                keyboardType: TextInputType.emailAddress,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   hintText: "Email",
                   hintStyle: const TextStyle(color: Colors.white54),
-                  prefixIcon: const Icon(Icons.email_outlined,
-                      color: Colors.white),
+                  prefixIcon: const Icon(
+                      Icons.email_outlined, color: Colors.white),
                   filled: true,
                   fillColor: const Color(0xff161616),
                   border: OutlineInputBorder(
@@ -91,13 +145,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
               // Password
               TextField(
+                controller: passwordController,
                 obscureText: obscurePassword,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   hintText: "Password",
                   hintStyle: const TextStyle(color: Colors.white54),
-                  prefixIcon: const Icon(Icons.lock_outline,
-                      color: Colors.white),
+                  prefixIcon: const Icon(
+                      Icons.lock_outline, color: Colors.white),
                   suffixIcon: IconButton(
                     onPressed: () {
                       setState(() {
@@ -124,18 +179,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
               // Confirm Password
               TextField(
+                controller: confirmPasswordController,
                 obscureText: obscureConfirmPassword,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   hintText: "Confirm Password",
                   hintStyle: const TextStyle(color: Colors.white54),
-                  prefixIcon: const Icon(Icons.lock_reset_outlined,
-                      color: Colors.white),
+                  prefixIcon: const Icon(
+                      Icons.lock_reset_outlined, color: Colors.white),
                   suffixIcon: IconButton(
                     onPressed: () {
                       setState(() {
-                        obscureConfirmPassword =
-                        !obscureConfirmPassword;
+                        obscureConfirmPassword = !obscureConfirmPassword;
                       });
                     },
                     icon: Icon(
@@ -167,7 +222,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       borderRadius: BorderRadius.circular(15),
                     ),
                   ),
-                  onPressed: () {},
+                  onPressed: registerUser,
                   child: const Text(
                     "Create Account",
                     style: TextStyle(
@@ -203,11 +258,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   style: OutlinedButton.styleFrom(
                     side: const BorderSide(color: Colors.white24),
                   ),
-                  onPressed: () {},
+                  onPressed: () {
+                    // Google Sign In পরে যোগ করব
+                  },
                   icon: const Icon(
                     Icons.g_mobiledata,
                     color: Colors.white,
-                    size: 30,
+                    size: 32,
                   ),
                   label: const Text(
                     "Continue with Google",
@@ -215,7 +272,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                 ),
               ),
-
               const SizedBox(height: 35),
 
               Row(
@@ -246,5 +302,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    super.dispose();
   }
 }

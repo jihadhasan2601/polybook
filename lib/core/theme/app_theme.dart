@@ -16,10 +16,24 @@ class AppTheme {
     ),
 
     appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.primary,
-      foregroundColor: Colors.black,
-      centerTitle: true,
+      backgroundColor: AppColors.background,
+      foregroundColor: AppColors.white,
+      centerTitle: false,
       elevation: 0,
+    ),
+
+    cardTheme: const CardThemeData(
+      color: AppColors.card,
+      elevation: 0,
+    ),
+
+    inputDecorationTheme: const InputDecorationTheme(
+      filled: true,
+      fillColor: AppColors.surface,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(14)),
+        borderSide: BorderSide.none,
+      ),
     ),
   );
 }

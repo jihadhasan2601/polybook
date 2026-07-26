@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../register/register_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:polybook/screens/home/home_screen.dart';
+import 'package:polybook/screens/main/main_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -30,7 +31,7 @@ class _LoginScreenState extends State<LoginScreen> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const HomeScreen(),
+          builder: (context) => const MainScreen(),
         ),
       );
 

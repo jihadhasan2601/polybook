@@ -16,4 +16,8 @@ class AppColors {
   static const Color success = Color(0xFF4CAF50);
 
   static const Color error = Color(0xFFE53935);
+
+  static const Color card = Color(0xFF1E1E1E);
+
+  static const Color border = Color(0xFF2C2C2C);
 }
